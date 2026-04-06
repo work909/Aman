@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معمل أمان للتحاليل الطبية - دقة وأمان</title>
+    <meta name="description" content="معمل أمان للتحاليل الطبية - عرب الصبحة. أدق النتائج وأحدث الأجهزة الطبية لسحب العينات والتحاليل الشاملة.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { cairo: ['Cairo', 'sans-serif'] },
+                    colors: { emerald: { 50: '#ecfdf5', 100: '#d1fae5', 600: '#059669', 700: '#047857' } }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Cairo', sans-serif; overflow-x: hidden; }
+        .glass { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+        .dark .glass { background: rgba(15, 23, 42, 0.85); }
+        .nav-link { position: relative; transition: all 0.3s; }
+        .nav-link::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -4px; right: 0; background: #059669; transition: 0.3s; }
+        .nav-link:hover::after { width: 100%; }
+        .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(5px); z-index: 100; align-items: center; justify-content: center; padding: 15px; }
+        .modal-overlay.active { display: flex; }
+        .custom-scroll::-webkit-scrollbar { width: 5px; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #059669; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300">
+
+    <nav class="fixed w-full z-50 glass border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <div class="flex items-center gap-2 md:gap-3">
+                    <div class="w-10 h-10 md:w-12 md:h-12 bg-emerald-600 rounded-xl flex items-center justify-center text-white shadow-lg">
+                        <i data-lucide="microscope" class="w-6 h-6 md:w-7 md:h-7"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-lg md:text-2xl font-extrabold text-emerald-700 dark:text-emerald-400 leading-none">معمل أمان</h1>
+                        <p class="text-[8px] md:text-[10px] text-slate-500 dark:text-slate-400 tracking-widest mt-1">دقة • أمان • راحة</p>
+                    </div>
+                </div>
+
+                <div class="hidden md:flex items-center space-x-reverse space-x-8">
+                    <a href="#about" class="nav-link font-semibold hover:text-emerald-600">عن المعمل</a>
+                    <a href="#services" class="nav-link font-semibold hover:text-emerald-600">الخدمات</a>
+                    <a href="#prices" class="nav-link font-semibold hover:text-emerald-600">الأسعار</a>
+                    <a href="#booking" class="nav-link font-semibold hover:text-emerald-600">حجز موعد</a>
+                    <a href="#contact" class="nav-link font-semibold hover:text-emerald-600">اتصل بنا</a>
+                    <button onclick="toggleDarkMode()" class="p-2 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-emerald-100 transition-all">
+                        <i data-lucide="moon" class="w-5 h-5 block dark:hidden"></i>
+                        <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+                    </button>
+                </div>
+
+                <div class="md:hidden flex items-center gap-2">
+                    <button onclick="toggleDarkMode()" class="p-2"><i data-lucide="moon" class="w-5 h-5 dark:hidden"></i><i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i></button>
+                    <button onclick="toggleMobileMenu()" class="p-2"><i data-lucide="menu" class="w-7 h-7"></i></button>
+                </div>
+            </div>
+        </div>
+        <div id="mobileMenu" class="hidden md:hidden bg-white dark:bg-slate-900 border-t dark:border-slate-800">
+            <div class="px-6 py-6 space-y-5">
+                <a href="#about" onclick="toggleMobileMenu()" class="block text-lg font-bold">عن المعمل</a>
+                <a href="#services" onclick="toggleMobileMenu()" class="block text-lg font-bold">الخدمات</a>
+                <a href="#prices" onclick="toggleMobileMenu()" class="block text-lg font-bold">الأسعار</a>
+                <a href="#booking" onclick="toggleMobileMenu()" class="block text-lg font-bold">حجز موعد</a>
+                <a href="#contact" onclick="toggleMobileMenu()" class="block text-lg font-bold">اتصل بنا</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="relative pt-32 pb-16 md:pt-52 md:pb-40 overflow-hidden">
+        <div class="absolute -top-10 -right-10 w-64 h-64 bg-emerald-100 dark:bg-emerald-900/20 rounded-full blur-3xl opacity-50"></div>
+        <div class="max-w-7xl mx-auto px-6 text-center relative z-10">
+            <span class="inline-block py-1.5 px-4 rounded-full bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 font-bold text-xs md:text-sm mb-6" data-aos="fade-down">تحت إشراف د. محمد السيد</span>
+            <h1 class="text-3xl md:text-7xl font-extrabold mb-6 leading-tight" data-aos="fade-up">صحتك أمانة.. ومعمل <span class="text-emerald-600">أمان</span> يرعاها</h1>
+            <p class="text-base md:text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto mb-10" data-aos="fade-up" data-aos-delay="100">نقدم أدق الفحوصات الطبية بأحدث التقنيات العالمية لضمان سلامتك وسلامة عائلتك.</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4 px-4 md:px-0" data-aos="fade-up" data-aos-delay="200">
+                <a href="#booking" class="w-full sm:w-auto px-8 py-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-2xl shadow-lg transition-all text-center">احجز موعدك الآن</a>
+                <a href="#services" class="w-full sm:w-auto px-8 py-4 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-bold rounded-2xl hover:bg-slate-50 transition-all text-center">خدماتنا الطبية</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-16 md:py-24 bg-slate-50 dark:bg-slate-900/50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-10 md:gap-16 items-center">
+                <div class="relative order-2 lg:order-1" data-aos="fade-left">
+                    <div class="aspect-[4/3] md:aspect-video bg-emerald-600 rounded-[2.5rem] shadow-2xl flex items-center justify-center overflow-hidden">
+                        <i data-lucide="award" class="w-24 h-24 md:w-32 md:h-32 text-white/20 absolute"></i>
+                        <div class="text-center p-6 md:p-10 z-10">
+                            <h3 class="text-2xl md:text-3xl font-bold text-white mb-2">جودة عالمية</h3>
+                            <p class="text-emerald-100 text-sm md:text-base font-medium">نطبق أدق معايير الجودة لضمان نتائج مخبرية دقيقة.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="order-1 lg:order-2" data-aos="fade-right">
+                    <h2 class="text-2xl md:text-4xl font-bold mb-6">لماذا تختار معمل أمان؟</h2>
+                    <p class="text-slate-600 dark:text-slate-400 mb-8 leading-relaxed text-base md:text-lg">التشخيص الدقيق هو أول خطوة في طريق الشفاء، لذلك نستثمر في أحدث الأجهزة والكفاءات البشرية.</p>
+                    <div class="space-y-4">
+                        <div class="flex items-start md:items-center gap-4 bg-white dark:bg-slate-800 p-4 md:p-5 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700">
+                            <div class="w-10 h-10 shrink-0 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 rounded-xl flex items-center justify-center"><i data-lucide="shield-check" class="w-5 h-5"></i></div>
+                            <span class="font-bold text-sm md:text-base">أمان تام وسرية كاملة لجميع البيانات</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-16 md:py-24 px-6">
+        <div class="max-w-7xl mx-auto text-center">
+            <h2 class="text-2xl md:text-4xl font-bold mb-12" data-aos="fade-up">خدماتنا المختبرية</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 md:gap-8">
+                <div class="p-8 md:p-10 bg-white dark:bg-slate-900 rounded-[2rem] border border-slate-100 dark:border-slate-800 shadow-lg" data-aos="zoom-in">
+                    <div class="w-16 h-16 bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 rounded-2xl flex items-center justify-center mb-6 mx-auto"><i data-lucide="microscope" class="w-8 h-8"></i></div>
+                    <h3 class="text-xl font-bold mb-3">تحاليل شاملة</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">فحوصات الدم، الكيمياء الحيوية، الهرمونات، والمناعة.</p>
+                </div>
+                <div class="p-8 md:p-10 bg-emerald-600 text-white rounded-[2rem] shadow-xl z-10 scale-100 md:scale-105" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="w-16 h-16 bg-white/20 text-white rounded-2xl flex items-center justify-center mb-6 mx-auto"><i data-lucide="home" class="w-8 h-8"></i></div>
+                    <h3 class="text-xl font-bold mb-3">سحب عينات منزلي</h3>
+                    <p class="text-sm text-emerald-50">نرسل لك طاقماً متخصصاً لسحب العينات من منزلك بأمان كامل.</p>
+                </div>
+                <div class="p-8 md:p-10 bg-white dark:bg-slate-900 rounded-[2rem] border border-slate-100 dark:border-slate-800 shadow-lg" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="w-16 h-16 bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 rounded-2xl flex items-center justify-center mb-6 mx-auto"><i data-lucide="zap" class="w-8 h-8"></i></div>
+                    <h3 class="text-xl font-bold mb-3">نتائج فورية</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">سرعة في تسليم النتائج وإمكانية إرسالها عبر الواتساب.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="prices" class="py-16 md:py-24 bg-slate-50 dark:bg-slate-900/30 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-2xl md:text-3xl font-bold mb-3">أسعار التحاليل</h2>
+                <p class="text-slate-500 text-sm font-semibold italic">نقدم أفضل خدمة بأقل التكاليف</p>
+            </div>
+            <div id="test-list-container" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="col-span-full text-center py-10 opacity-50 italic">جاري تحميل قائمة الأسعار...</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-12 md:py-20 bg-slate-50 dark:bg-slate-900/50 px-6">
+        <div class="max-w-xl mx-auto text-center">
+            <div class="bg-white dark:bg-slate-900 p-8 md:p-12 rounded-[2.5rem] shadow-xl border border-emerald-100 dark:border-slate-800" data-aos="zoom-in">
+                <div class="w-16 h-16 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 rounded-2xl flex items-center justify-center mb-6 mx-auto">
+                    <i data-lucide="map-pin" class="w-8 h-8"></i>
+                </div>
+                <h2 class="text-xl md:text-2xl font-bold mb-3">موقعنا</h2>
+                <p class="text-sm md:text-base text-slate-500 dark:text-slate-400 mb-8 leading-relaxed">
+                    عرب الصبحة - بجوار صيدلية وائل خضري<br>
+                    مركز دار السلام، محافظة سوهاج
+                </p>
+                <a href="https://www.google.com/maps?q=26.2575,32.1080" target="_blank" class="inline-flex items-center gap-2 px-8 py-4 bg-emerald-600 text-white font-bold rounded-2xl hover:bg-emerald-700 transition-all shadow-lg hover:shadow-emerald-200">
+                    <i data-lucide="map" class="w-5 h-5"></i>
+                    اضغط هنا لرؤية الموقع على الخريطة
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="booking" class="py-16 md:py-24 px-6">
+        <div class="max-w-4xl mx-auto">
+            <div class="bg-white dark:bg-slate-900 rounded-[2.5rem] shadow-2xl overflow-hidden flex flex-col md:flex-row border dark:border-slate-800">
+                <div class="p-8 md:p-12 md:w-1/2 bg-emerald-600 text-white text-center md:text-right">
+                    <h2 class="text-2xl md:text-3xl font-bold mb-4">احجز موعدك الآن</h2>
+                    <p class="text-emerald-50 text-sm md:text-base mb-8 font-medium">املأ بياناتك وسنتواصل معك فوراً لتأكيد الموعد.</p>
+                </div>
+                <div class="p-8 md:p-12 md:w-1/2">
+                    <form id="bookingForm" class="space-y-5">
+                        <div>
+                            <label class="block text-xs font-bold mb-2 uppercase opacity-70">الاسم بالكامل</label>
+                            <input type="text" id="userName" placeholder="اكتب اسمك هنا" required class="w-full px-4 py-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 outline-none transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold mb-2 uppercase opacity-70">رقم الموبايل</label>
+                            <input type="tel" id="userPhone" pattern="[0-9]{11}" placeholder="01xxxxxxxxx" required class="w-full px-4 py-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 outline-none transition-all">
+                        </div>
+                        <button type="submit" class="w-full py-4 bg-emerald-600 text-white font-bold rounded-xl shadow-lg transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="message-circle"></i> إرسال عبر واتساب
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="py-12 bg-white dark:bg-slate-950 border-t border-slate-100 dark:border-slate-900 px-6">
+        <div class="max-w-7xl mx-auto text-center">
+            <div class="flex flex-wrap justify-center gap-4 md:gap-8 mb-12">
+                <a href="#" id="phone-link" class="p-6 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm w-full sm:w-48 transition-all">
+                    <i data-lucide="phone" class="w-8 h-8 text-emerald-600 mb-3 mx-auto"></i>
+                    <p class="text-base font-extrabold" dir="ltr" id="display-phone">01092168988</p>
+                </a>
+                <a href="#" id="whatsapp-link" target="_blank" class="p-6 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm w-full sm:w-48 transition-all">
+                    <i data-lucide="message-circle" class="w-8 h-8 text-emerald-600 mb-3 mx-auto"></i>
+                    <p class="text-base font-extrabold">تواصل الآن</p>
+                </a>
+            </div>
+            <div class="flex items-center justify-center gap-2 mb-4">
+                <i data-lucide="microscope" class="w-6 h-6 text-emerald-600"></i>
+                <span class="font-bold text-lg">معمل أمان</span>
+            </div>
+            <p class="text-slate-400 text-[10px] mb-4">جميع الحقوق محفوظة © 2026</p>
+            <p class="text-[10px] text-slate-400 italic">Designed by <span class="text-emerald-600/50">Karim Jalal</span></p>
+        </div>
+    </footer>
+
+    <div class="fixed bottom-6 right-6 flex flex-col gap-3 z-40">
+        <a href="#" id="floating-whatsapp" target="_blank" class="w-14 h-14 bg-green-500 text-white rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-all"><i data-lucide="message-circle" class="w-7 h-7"></i></a>
+        <button onclick="openLogin()" class="w-12 h-12 bg-slate-800 text-white rounded-full flex items-center justify-center shadow-2xl opacity-20 hover:opacity-100 transition-all"><i data-lucide="settings" class="w-5 h-5"></i></button>
+    </div>
+
+    <div id="loginModal" class="modal-overlay">
+        <div class="bg-white dark:bg-slate-900 p-8 rounded-[2rem] w-full max-w-xs shadow-2xl">
+            <h3 class="text-xl font-bold mb-6 text-center text-emerald-600">الإدارة</h3>
+            <div class="space-y-4">
+                <input type="text" id="adminUser" placeholder="المستخدم" class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-800 outline-none">
+                <input type="password" id="adminPass" placeholder="كلمة السر" class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-800 outline-none">
+                <button onclick="handleLogin()" class="w-full py-3 bg-emerald-600 text-white font-bold rounded-xl">دخول</button>
+                <button onclick="closeModals()" class="w-full py-2 text-slate-400 text-xs">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="adminPanel" class="modal-overlay">
+        <div class="bg-white dark:bg-slate-900 p-6 rounded-[2rem] w-full max-w-xl shadow-2xl max-h-[85vh] flex flex-col">
+            <h3 class="text-xl font-bold mb-4 text-emerald-600 border-b pb-4">لوحة التحكم</h3>
+            <div class="custom-scroll flex-1 overflow-y-auto space-y-5 pr-1">
+                <div>
+                    <label class="block text-[10px] font-bold mb-2">رقم التواصل</label>
+                    <input type="text" id="editPhone" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border-2 outline-none focus:border-emerald-500" dir="ltr">
+                </div>
+                <div>
+                    <div class="flex justify-between items-center mb-4">
+                        <h4 class="font-bold text-sm">التحاليل</h4>
+                        <button onclick="addNewTestRow()" class="px-3 py-1.5 bg-emerald-100 text-emerald-700 rounded-lg text-[10px]">+ إضافة</button>
+                    </div>
+                    <div id="admin-tests-list" class="space-y-3"></div>
+                </div>
+            </div>
+            <div class="mt-6 flex gap-2">
+                <button onclick="saveAllData()" class="flex-1 py-3.5 bg-emerald-600 text-white font-bold rounded-xl">حفظ</button>
+                <button onclick="closeModals()" class="px-5 py-3.5 bg-slate-100 dark:bg-slate-800 rounded-xl">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCkqhKrA26qzyKlEtwQKPWtp2AJXiMEnNc",
+            authDomain: "amanlap-76ffc.firebaseapp.com",
+            databaseURL: "https://amanlap-76ffc-default-rtdb.firebaseio.com",
+            projectId: "amanlap-76ffc",
+            storageBucket: "amanlap-76ffc.firebasestorage.app",
+            messagingSenderId: "115300270928",
+            appId: "1:115300270928:web:7767b07cffdbf02db46255"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+        const dataRef = ref(db, 'siteData');
+
+        let siteData = { phone: "01092168988", tests: [] };
+
+        onValue(dataRef, (snapshot) => {
+            const data = snapshot.val();
+            if (data) {
+                siteData = data;
+                renderPricesUI();
+                updateContactsUI();
+            }
+        });
+
+        function renderPricesUI() {
+            const container = document.getElementById('test-list-container');
+            if (!siteData.tests || siteData.tests.length === 0) {
+                container.innerHTML = '<div class="col-span-full text-center p-8 bg-white dark:bg-slate-900 rounded-2xl border border-dashed text-slate-400 text-xs italic">لا يوجد تحاليل مضافة حالياً.</div>';
+                return;
+            }
+            container.innerHTML = siteData.tests.map(test => `
+                <div class="flex justify-between items-center bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-100 dark:border-slate-800 font-bold shadow-sm" data-aos="fade-up">
+                    <span class="text-slate-700 dark:text-slate-200 text-sm md:text-base">${test.name}</span>
+                    <span class="text-emerald-600 bg-emerald-50 dark:bg-emerald-900/30 px-3 py-1.5 rounded-lg text-sm md:text-lg">${test.price} ج.م</span>
+                </div>
+            `).join('');
+        }
+
+        function updateContactsUI() {
+            document.getElementById('display-phone').innerText = siteData.phone;
+            document.getElementById('phone-link').href = `tel:${siteData.phone}`;
+            const cleanPhone = siteData.phone.replace(/\s/g, '');
+            const waUrl = `https://wa.me/20${cleanPhone.startsWith('0') ? cleanPhone.substring(1) : cleanPhone}`;
+            document.getElementById('whatsapp-link').href = waUrl;
+            document.getElementById('floating-whatsapp').href = waUrl;
+        }
+
+        window.handleLogin = () => {
+            const user = document.getElementById('adminUser').value;
+            const pass = document.getElementById('adminPass').value;
+            if(user === 'adminzizo012' && pass === '012012') {
+                document.getElementById('loginModal').classList.remove('active');
+                openAdminUI();
+            } else { alert("بيانات الدخول غير صحيحة!"); }
+        };
+
+        function openAdminUI() {
+            document.getElementById('editPhone').value = siteData.phone;
+            renderAdminRows();
+            document.getElementById('adminPanel').classList.add('active');
+        }
+
+        function renderAdminRows() {
+            const list = document.getElementById('admin-tests-list');
+            list.innerHTML = (siteData.tests || []).map((test, index) => `
+                <div class="flex gap-2 items-center bg-slate-50 dark:bg-slate-800 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+                    <input type="text" value="${test.name}" placeholder="التحليل" class="flex-1 px-2 py-2 rounded-lg bg-white dark:bg-slate-900 border text-xs outline-none test-name-input">
+                    <input type="text" value="${test.price}" placeholder="السعر" class="w-20 px-2 py-2 rounded-lg bg-white dark:bg-slate-900 border text-xs outline-none test-price-input">
+                    <button onclick="removeRow(${index})" class="text-red-500 p-1"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        window.addNewTestRow = () => {
+            if(!siteData.tests) siteData.tests = [];
+            siteData.tests.push({ name: "", price: "" });
+            renderAdminRows();
+        };
+
+        window.removeRow = (i) => {
+            siteData.tests.splice(i, 1);
+            renderAdminRows();
+        };
+
+        window.saveAllData = () => {
+            const names = document.querySelectorAll('.test-name-input');
+            const prices = document.querySelectorAll('.test-price-input');
+            const updatedTests = [];
+            names.forEach((inp, i) => {
+                if(inp.value.trim() !== "") {
+                    updatedTests.push({ name: inp.value.trim(), price: prices[i].value.trim() });
+                }
+            });
+            set(dataRef, { phone: document.getElementById('editPhone').value.trim(), tests: updatedTests })
+                .then(() => { alert("تم الحفظ بنجاح!"); closeModals(); });
+        };
+
+        window.openLogin = () => document.getElementById('loginModal').classList.add('active');
+        window.closeModals = () => document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('active'));
+        window.toggleDarkMode = () => document.documentElement.classList.toggle('dark');
+        window.toggleMobileMenu = () => document.getElementById('mobileMenu').classList.toggle('hidden');
+
+        document.getElementById('bookingForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = encodeURIComponent(document.getElementById('userName').value);
+            const userPhone = encodeURIComponent(document.getElementById('userPhone').value);
+            const cleanPhone = siteData.phone.replace(/\s/g, '');
+            const phoneForWa = cleanPhone.startsWith('0') ? cleanPhone.substring(1) : cleanPhone;
+            const msg = `السلام عليكم، أريد حجز موعد باسم: ${name}%0Aرقم الهاتف: ${userPhone}`;
+            window.open(`https://wa.me/20${phoneForWa}?text=${msg}`, '_blank');
+        });
+
+        lucide.createIcons();
+        AOS.init({ once: true, duration: 800 });
+    </script>
+</body>
+</html>
